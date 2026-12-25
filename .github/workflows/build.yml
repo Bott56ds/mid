@@ -1,0 +1,33 @@
+name: BOTT CLIENT 26.4 Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.8.0
+
+      - name: Build BOTT CLIENT
+        run: gradle build -Pmc=26.4
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: BOTT-CLIENT-26.4
+          path: build/libs/*.jar
